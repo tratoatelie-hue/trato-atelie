@@ -1,0 +1,10 @@
+{
+  // Configuração para publicar no Cloudflare (Workers com arquivos estáticos).
+  // "single-page-application" faz qualquer endereço abrir o app (as rotas são do React).
+  "name": "trato-atelie",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
