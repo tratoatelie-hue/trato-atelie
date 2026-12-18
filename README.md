@@ -25,7 +25,7 @@ npm run build    # gera a versão final em dist/
 |---|---|
 | Cores, fontes, cantos, velocidade das animações | `src/styles/tokens.css` (espelha as variáveis "Trato · Cores" do Figma) |
 | Visual das telas | `src/styles/app.css` |
-| Telas | `src/screens/` (Inicio, RegistrarBarro, RegistroConfirmado, Extrato) |
+| Telas | `src/screens/` (veja a seção Telas) |
 | Tipos e preços de barro | `src/data/barros.ts` |
 | Ícone do app | `public/icone.svg` → depois rode `npm run icons` |
 
@@ -36,12 +36,15 @@ npm run build    # gera a versão final em dist/
 - **Confirmação**: título e textos entram com um pequeno salto.
 - Quem ativa "Reduzir movimento" no celular vê tudo sem animação.
 
-## Telas do MVP 1 já feitas
+## Telas
 
-- 04 · Início (aluno)
-- 06 · Registrar barro
-- 07 · Registro confirmado
-- 08 · Extrato do mês
+Todas as telas do Figma estão no protótipo, com dados de exemplo.
+Abra **/telas** no app para ver a lista e abrir qualquer uma direto.
+
+- Aluno: `src/screens/` e `src/screens/aluno/`
+- Equipe: `src/screens/equipe/`
+- Tablet da sala: `src/screens/sala/`
+- Peças comuns (painel de baixo, campos, interruptor, etiquetas…): `src/components/ui.tsx`
 
 ## Próximos passos
 

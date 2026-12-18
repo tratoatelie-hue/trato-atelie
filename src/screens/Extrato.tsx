@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { BarraSuperior } from '../components/BarraSuperior'
 import { Botao } from '../components/Botao'
 import { FotoBarro } from '../components/FotoBarro'
@@ -9,6 +10,7 @@ import { NomeMes, diaMes, kg, nomeMes, peso, reais } from '../data/formato'
 // Tela 08 · Extrato do mês. O pagamento de um mês = mensalidade + barro do mês anterior.
 export function Extrato() {
   const { registros } = useStore()
+  const navegar = useNavigate()
   const hoje = new Date()
   const meses = [0, 1, 2].map((i) => new Date(hoje.getFullYear(), hoje.getMonth() - i, 1))
   const [sel, setSel] = useState(0)
@@ -19,7 +21,7 @@ export function Extrato() {
   const total = MENSALIDADE + barro.valor
 
   return (
-    <main className="tela tela--azul">
+    <main className="tela tema-azul">
       <BarraSuperior voltar={{ rotulo: 'Início', para: '/' }} />
       <div className="cabecalho">
         <p className="cabecalho__apoio">{NomeMes(ref.getMonth())} · vence 05/{String(ref.getMonth() + 1).padStart(2, '0')}</p>
@@ -63,7 +65,7 @@ export function Extrato() {
       </ul>
 
       <div className="empurra" />
-      <Botao variante="verde">Pagar {reais(total)}</Botao>
+      <Botao variante="verde" onClick={() => navegar('/pix')}>Pagar {reais(total)}</Botao>
     </main>
   )
 }

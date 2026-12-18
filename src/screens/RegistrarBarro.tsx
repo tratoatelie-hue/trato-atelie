@@ -31,7 +31,7 @@ export function RegistrarBarro() {
   }
 
   return (
-    <main className="tela tela--azul">
+    <main className="tela tema-azul">
       <BarraSuperior voltar={{ rotulo: 'Início', para: '/' }} />
       <div className="cabecalho cabecalho--linha">
         <h1 className="titulo">Registrar barro</h1>

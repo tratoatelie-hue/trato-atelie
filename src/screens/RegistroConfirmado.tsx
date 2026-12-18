@@ -18,7 +18,7 @@ export function RegistroConfirmado() {
   const mes = soma(doMes(registros, hoje.getMonth(), hoje.getFullYear()))
 
   return (
-    <main className="tela tela--verde">
+    <main className="tela tema-verde">
       <BarraSuperior />
       <div className="empurra" />
       <h1 className="titulo titulo--grande entra">Registrado!</h1>
