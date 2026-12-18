@@ -459,3 +459,6 @@ ul { list-style: none; }
 .dupla > * { flex: 1; min-width: 0; }
 .campo-peso .campo-peso__valor { font-size: 44px; font-weight: 800; color: var(--tinta); }
 .botao--pequeno { font-size: 14px; padding: 0 12px; white-space: nowrap; }
+
+/* Mesmo efeito do toque, quando a ação vem da tecla "Ir" do teclado */
+.botao--apertado { transform: scale(0.97); filter: brightness(0.92); }

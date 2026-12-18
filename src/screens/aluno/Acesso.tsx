@@ -23,16 +23,17 @@ export function CriarAcesso() {
   const navegar = useNavigate()
   const [f, setF] = useState({ nome: 'Marina Alves', email: '', zap: '(11) 98765-4321', senha: '' })
   const ok = f.nome && f.email.includes('@') && f.senha.length >= 6
+  const continuar = () => { if (ok) navegar('/instalar') }
   return (
     <Tela tema="azul">
       <h1 className="titulo">Crie seu acesso</h1>
       <Campo rotulo="Nome" valor={f.nome} onChange={(v) => setF({ ...f, nome: v })} />
       <Campo rotulo="Email" valor={f.email} onChange={(v) => setF({ ...f, email: v })} tipo="email" inputMode="email" placeholder="seu@email.com" />
       <Campo rotulo="WhatsApp" valor={f.zap} onChange={(v) => setF({ ...f, zap: v })} inputMode="tel" />
-      <Campo rotulo="Crie uma senha" valor={f.senha} onChange={(v) => setF({ ...f, senha: v })} tipo="password" placeholder="Mínimo 6 caracteres" />
+      <Campo rotulo="Crie uma senha" valor={f.senha} onChange={(v) => setF({ ...f, senha: v })} tipo="password" placeholder="Mínimo 6 caracteres" aoConfirmar={continuar} />
       <p className="texto-pequeno">Nome e WhatsApp vieram do convite. Você entra uma vez e o app lembra de você.</p>
       <Empurra />
-      <Botao variante="creme" disabled={!ok} onClick={() => navegar('/instalar')}>Continuar</Botao>
+      <Botao variante="creme" disabled={!ok} onClick={continuar}>Continuar</Botao>
       <Link to="/entrar" className="link link--forte">Já tenho conta · Entrar</Link>
     </Tela>
   )
@@ -44,18 +45,19 @@ export function Entrar() {
   const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')
   const [carregando, setCarregando] = useState(false)
+  const entrar = () => { if (!email || !senha || carregando) return; setCarregando(true); setTimeout(() => navegar('/'), 700) }
   return (
     <Tela tema="azul">
       <h1 className="titulo">Faça seu login</h1>
       <Campo rotulo="Email" valor={email} onChange={setEmail} tipo="email" inputMode="email" placeholder="seu@email.com" />
-      <Campo rotulo="Senha" valor={senha} onChange={setSenha} tipo="password" />
+      <Campo rotulo="Senha" valor={senha} onChange={setSenha} tipo="password" aoConfirmar={entrar} />
       <button className="link link--forte">Esqueceu a senha?</button>
       <Empurra />
       <Botao
         variante="creme"
         disabled={!email || !senha}
         carregando={carregando}
-        onClick={() => { setCarregando(true); setTimeout(() => navegar('/'), 700) }}
+        onClick={entrar}
       >
         Continuar
       </Botao>

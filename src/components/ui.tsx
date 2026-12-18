@@ -50,14 +50,18 @@ export function Chips<T extends string>({ opcoes, valor, onChange }: { opcoes: {
   )
 }
 
-export function Campo({ rotulo, valor, onChange, tipo = 'text', placeholder, seta, inputMode }: {
+export function Campo({ rotulo, valor, onChange, tipo = 'text', placeholder, seta, inputMode, aoConfirmar }: {
   rotulo: string; valor: string; onChange?: (v: string) => void; tipo?: string; placeholder?: string; seta?: boolean; inputMode?: 'text' | 'numeric' | 'tel' | 'email'
+  /** O que a tecla "Ir"/Enter do teclado faz neste campo (normalmente, o mesmo que o botão principal). */
+  aoConfirmar?: () => void
 }) {
   return (
     <label className="campo">
       <span className="rotulo">{rotulo}</span>
       <span className="campo__caixa">
-        <input type={tipo} value={valor} placeholder={placeholder} inputMode={inputMode} onChange={(e) => onChange?.(e.target.value)} readOnly={!onChange} />
+        <input type={tipo} value={valor} placeholder={placeholder} inputMode={inputMode} onChange={(e) => onChange?.(e.target.value)} readOnly={!onChange}
+          enterKeyHint={aoConfirmar ? 'go' : 'next'}
+          onKeyDown={(e) => { if (e.key === 'Enter' && aoConfirmar) { e.preventDefault(); (e.target as HTMLInputElement).blur(); aoConfirmar() } }} />
         {seta && <IconeSetaDireita tamanho={20} />}
       </span>
     </label>

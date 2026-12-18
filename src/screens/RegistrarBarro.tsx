@@ -23,8 +23,15 @@ export function RegistrarBarro() {
   const hoje = new Date()
   const mes = soma(doMes(registros, hoje.getMonth(), hoje.getFullYear()))
 
+  const [apertado, setApertado] = useState(false)
+
   async function enviar() {
     if (!valido || salvando) return
+    // Fecha o teclado e mostra o botão "apertado" por um instante,
+    // para a tecla "Ir" do teclado ter o mesmo efeito do botão.
+    ;(document.activeElement as HTMLElement | null)?.blur()
+    setApertado(true)
+    setTimeout(() => setApertado(false), 150)
     setSalvando(true)
     const novo = await registrar(barro!.id, g)
     navegar('/registrado', { state: { id: novo.id } })
@@ -70,6 +77,8 @@ export function RegistrarBarro() {
           <input
             id="peso"
             inputMode="numeric"
+            enterKeyHint="go"
+            onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); enviar() } }}
             pattern="[0-9]*"
             placeholder="0"
             value={gramas}
@@ -82,7 +91,7 @@ export function RegistrarBarro() {
       </div>
 
       <div className="empurra" />
-      <Botao variante="verde" disabled={!valido} carregando={salvando} onClick={enviar}>
+      <Botao variante="verde" disabled={!valido} carregando={salvando} onClick={enviar} className={apertado ? 'botao--apertado' : ''}>
         Registrar
       </Botao>
       <p className="pilula-info">Este mês: {kg(mes.gramas)} · {reais(mes.valor)} em barro</p>
