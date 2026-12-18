@@ -1,0 +1,41 @@
+/*
+  Tokens de design — espelham a coleção "Trato · Cores" do Figma.
+  Para mudar uma cor no app inteiro, mude só aqui.
+*/
+:root {
+  /* Cores */
+  --azul: #192bbd;
+  --azul-escuro: #101c8a;
+  --verde: #4bba75;
+  --verde-escuro: #2f8a52;
+  --laranja: #dc5734;
+  --bordo: #632424;
+  --pessego: #ffe2b3;
+  --lavanda: #b9c1e3;
+  --creme: #fbf1dc;
+  --creme-escuro: #f1e4c9;
+  --tinta: #231710;
+  --texto-suave: #6b5e55;
+  --branco: #ffffff;
+  --linha: #e6dac2;
+
+  /* Tipografia */
+  --fonte: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Formas */
+  --raio-campo: 16px;
+  --raio-card: 24px;
+  --raio-pilula: 999px;
+
+  /* Movimento (ver "Interações" no README) */
+  --rapido: 150ms;
+  --medio: 250ms;
+  --curva: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --rapido: 0ms;
+    --medio: 0ms;
+  }
+}
