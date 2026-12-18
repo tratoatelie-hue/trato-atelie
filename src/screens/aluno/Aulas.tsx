@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { BarraSuperior } from '../../components/BarraSuperior'
 import { Botao } from '../../components/Botao'
 import { IconeAlerta } from '../../components/Icones'
@@ -7,6 +7,9 @@ import { Cabecalho, Chips, Empurra, Etiqueta, Painel, Tela } from '../../compone
 import { MINHAS_AULAS, VAGAS, type Aula } from '../../data/exemplo'
 
 const DIA: Record<string, string> = { Seg: 'segunda', Ter: 'terça', Qua: 'quarta', Qui: 'quinta', Sex: 'sexta', Sáb: 'sábado' }
+
+/** "Ter, 11/11" → "terça, 11/11" */
+const extenso = (d: string) => { const [a, b] = d.split(', '); return `${DIA[a] ?? a}, ${b}` }
 
 const ETIQUETA: Record<Aula['status'], [string, 'verde' | 'lavanda' | 'laranja']> = {
   agendada: ['Agendada', 'verde'],
@@ -37,7 +40,7 @@ export function MinhasAulas() {
         {MINHAS_AULAS.map((a) => {
           const [rot, tipo] = ETIQUETA[a.status]
           return (
-            <button key={a.id} className="card card--contorno aula" disabled={a.status !== 'agendada'} onClick={() => setAula(a)}>
+            <button key={a.id} className={`card card--contorno aula ${aula?.id === a.id ? 'aula--sel' : ''}`} disabled={a.status !== 'agendada'} onClick={() => setAula(a)}>
               <span className="linha-acao__textos">
                 <span className="aula__dia">{a.data}</span>
                 <span className="card__apoio">{a.prof ? `${a.hora} · ${a.prof}` : a.hora}</span>
@@ -54,10 +57,9 @@ export function MinhasAulas() {
         <p className="texto-pequeno">{aula?.data} · {aula?.hora} · {aula?.prof}</p>
         <div className="aviso aviso--creme">
           <strong>Você ganha 1 reposição</strong>
-          <p>Faltam mais de 24h para a aula. A reposição vale por 2 meses, nas turmas da Katherine. Este é seu 1º cancelamento do mês (limite: 2).</p>
+          <p>Faltam mais de 24h para a aula. Em seguida você escolhe o dia da reposição, ou guarda para remarcar depois.</p>
         </div>
-        <Botao variante="lavanda" onClick={() => navegar('/reposicao')}>Cancelar e marcar reposição</Botao>
-        <Botao variante="laranja" onClick={() => setAula(null)}>Cancelar e guardar reposição</Botao>
+        <Botao variante="lavanda" onClick={() => navegar('/reposicao', { state: { cancelada: aula?.data } })}>Cancelar aula</Botao>
         <Botao variante="verde-bordo" onClick={() => setAula(null)}>Manter a aula</Botao>
       </Painel>
 
@@ -65,7 +67,7 @@ export function MinhasAulas() {
         <h2 className="com-icone"><IconeAlerta tamanho={24} /> Faltam 18h para a aula</h2>
         <p className="texto-pequeno">Pelas regras do ateliê, cancelamentos com menos de 24h não geram reposição.</p>
         <Link to="/regras" className="link link--forte link--laranja">Ver regras do ateliê</Link>
-        <Botao variante="lavanda" onClick={() => setAula(null)}>Cancelar sem reposição</Botao>
+        <Botao variante="lavanda" onClick={() => navegar('/aula-cancelada', { state: { aula } })}>Cancelar mesmo assim</Botao>
         <Botao variante="verde-bordo" onClick={() => setAula(null)}>Manter a aula</Botao>
       </Painel>
     </Tela>
@@ -75,15 +77,17 @@ export function MinhasAulas() {
 // 14 · Escolher reposição
 export function EscolherReposicao() {
   const navegar = useNavigate()
+  const { state } = useLocation() as { state?: { cancelada?: string } }
   const [semana, setSemana] = useState<'0' | '1' | '2'>('0')
   const [sel, setSel] = useState<string | null>(null)
   const lista = VAGAS.filter((v) => String(v.semana) === semana)
   const escolhida = VAGAS.find((v) => v.id === sel)
   return (
-    <Tela tema="lavanda">
+    <Tela tema="bordo">
       <BarraSuperior voltar={{ rotulo: 'Minhas aulas', para: '/aulas' }} direita={<span />} />
       <Cabecalho apoio="Turmas da Katherine com vaga" titulo="Escolha sua reposição" />
-      <Chips opcoes={[{ valor: '0', rotulo: 'Esta semana' }, { valor: '1', rotulo: 'Próxima' }, { valor: '2', rotulo: 'Em 2 semanas' }]} valor={semana} onChange={(v) => { setSemana(v); setSel(null) }} />
+      {state?.cancelada && <p className="texto-pequeno">Sua aula de {extenso(state.cancelada)} foi cancelada. Escolha quando repor.</p>}
+      <div className="chips--laranja"><Chips opcoes={[{ valor: '0', rotulo: 'Esta semana' }, { valor: '1', rotulo: 'Próxima' }, { valor: '2', rotulo: 'Em 2 semanas' }]} valor={semana} onChange={(v) => { setSemana(v); setSel(null) }} /></div>
       <div className="lista-cards">
         {lista.map((v) => (
           <button key={v.id} disabled={v.vagas === 0} className={`card card--contorno vaga ${sel === v.id ? 'vaga--sel' : ''}`} onClick={() => setSel(v.id)}>
@@ -97,9 +101,10 @@ export function EscolherReposicao() {
       </div>
       <p className="texto-pequeno">Só aparecem turmas da sua professora, até 20/12 (validade da sua reposição).</p>
       <Empurra />
-      <Botao variante="azul" disabled={!escolhida} onClick={() => navegar('/reposicao-ok', { state: escolhida })}>
-        {escolhida ? `Confirmar ${escolhida.dia.toLowerCase()}` : 'Escolha um horário'}
+      <Botao variante="laranja-creme" disabled={!escolhida} onClick={() => navegar('/reposicao-ok', { state: escolhida })}>
+        {escolhida ? `Confirmar ${extenso(escolhida.dia)}` : 'Escolha um horário'}
       </Botao>
+      {state?.cancelada && <Botao variante="lavanda" onClick={() => navegar('/reposicao-guardada', { replace: true })}>Remarcar depois</Botao>}
     </Tela>
   )
 }
@@ -114,6 +119,40 @@ export function ReposicaoConfirmada() {
       <h1 className="titulo titulo--grande entra">Reposição agendada</h1>
       <p className="confirmacao__linha entra entra--2">Quarta, 05/11 · 10h · Katherine</p>
       <p className="confirmacao__apoio entra entra--3">A Katherine recebe um aviso. Se precisar cancelar, vale a mesma regra das 24h.</p>
+      <Empurra />
+      <Botao variante="azul" onClick={() => navegar('/aulas', { replace: true })}>Ver minhas aulas</Botao>
+    </Tela>
+  )
+}
+
+// 13b · Aula cancelada (sem reposição)
+export function AulaCancelada() {
+  const navegar = useNavigate()
+  const { state } = useLocation() as { state?: { aula?: Aula } }
+  const a = state?.aula ?? MINHAS_AULAS[0]
+  return (
+    <Tela tema="bordo">
+      <BarraSuperior />
+      <Empurra />
+      <h1 className="titulo titulo--grande entra">Aula cancelada</h1>
+      <p className="confirmacao__linha entra entra--2">{a.data} · {a.hora} · {a.prof}</p>
+      <p className="confirmacao__apoio entra entra--3">Como faltavam menos de 24h, essa aula não gera reposição. A {a.prof} já foi avisada.</p>
+      <Empurra />
+      <Botao variante="lavanda" onClick={() => navegar('/aulas', { replace: true })}>Ver minhas aulas</Botao>
+    </Tela>
+  )
+}
+
+// 14b · Aula cancelada (reposição guardada para remarcar depois)
+export function ReposicaoGuardada() {
+  const navegar = useNavigate()
+  return (
+    <Tela tema="verde">
+      <BarraSuperior />
+      <Empurra />
+      <h1 className="titulo titulo--grande entra">Aula cancelada</h1>
+      <p className="confirmacao__linha entra entra--2">Você tem 1 reposição guardada</p>
+      <p className="confirmacao__apoio entra entra--3">Use até 04/01, nas turmas da Katherine. Para remarcar, toque em Agendar em Minhas aulas.</p>
       <Empurra />
       <Botao variante="azul" onClick={() => navegar('/aulas', { replace: true })}>Ver minhas aulas</Botao>
     </Tela>

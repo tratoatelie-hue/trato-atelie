@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes } from 'react'
 
 // Botão com os 4 estados combinados: normal, pressionado (CSS :active),
 // desativado e carregando.
-type Variante = 'verde' | 'azul' | 'verde-escuro' | 'creme' | 'contorno' | 'laranja' | 'lavanda' | 'verde-bordo' | 'azul-escuro'
+type Variante = 'verde' | 'azul' | 'verde-escuro' | 'creme' | 'contorno' | 'laranja' | 'lavanda' | 'verde-bordo' | 'azul-escuro' | 'laranja-creme'
 
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   variante?: Variante

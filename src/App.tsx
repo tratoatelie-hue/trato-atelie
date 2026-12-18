@@ -8,7 +8,7 @@ import { Convite, CriarAcesso, Entrar, Instalar } from './screens/aluno/Acesso'
 import { RegrasAceite, RegrasLeitura } from './screens/aluno/Regras'
 import { MenuAluno } from './screens/aluno/Menu'
 import { PagarPix, PagamentoConfirmado } from './screens/aluno/Pagamento'
-import { EscolherReposicao, MinhasAulas, ReposicaoConfirmada } from './screens/aluno/Aulas'
+import { AulaCancelada, EscolherReposicao, MinhasAulas, ReposicaoConfirmada, ReposicaoGuardada } from './screens/aluno/Aulas'
 import { Calendario } from './screens/aluno/Calendario'
 import { PainelPagamentos } from './screens/equipe/Pagamentos'
 import { Agenda } from './screens/equipe/Agenda'
@@ -39,7 +39,9 @@ export function App() {
         <Route path="/pix" element={<PagarPix />} />                       {/* 09 */}
         <Route path="/pago" element={<PagamentoConfirmado />} />           {/* 10 */}
         <Route path="/aulas" element={<MinhasAulas />} />                  {/* 11, 12, 13 */}
+        <Route path="/aula-cancelada" element={<AulaCancelada />} />       {/* 13b */}
         <Route path="/reposicao" element={<EscolherReposicao />} />        {/* 14 */}
+        <Route path="/reposicao-guardada" element={<ReposicaoGuardada />} /> {/* 14b */}
         <Route path="/reposicao-ok" element={<ReposicaoConfirmada />} />   {/* 15 */}
         <Route path="/regras" element={<RegrasLeitura />} />               {/* 16 */}
         <Route path="/calendario" element={<Calendario />} />              {/* 27 */}
